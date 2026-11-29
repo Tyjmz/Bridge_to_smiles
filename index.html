@@ -239,7 +239,7 @@
             <p class="eyebrow">Contact us</p>
             <h2 id="contact-title">Let’s take the next step together.</h2>
             <p>
-              Have a question or want to learn more about getting involved? Use the form to prepare your message. It is not connected to a contact system yet, so your information will not be sent.
+              Have a question or want to learn more about getting involved? Use the form to send a message to Bridge to Smiles.
             </p>
             <div class="contact-callout">
               <span class="callout-icon" aria-hidden="true">i</span>
@@ -250,7 +250,7 @@
             <p class="contact-detail">Public contact information will be added after it is confirmed by the organization.</p>
           </div>
 
-          <form class="contact-form" aria-describedby="form-status privacy-notice">
+          <form class="contact-form" action="https://formspree.io/f/xbgoepbq" method="POST" aria-describedby="form-status privacy-notice">
             <p class="form-intro">All fields marked <span aria-hidden="true">*</span> are required.</p>
             <div class="form-row">
               <div class="form-field">
@@ -281,11 +281,11 @@
               <p class="field-group-label">Optional details to help us understand your request:</p>
               <div class="form-field">
                 <label for="location">General location (city or area)</label>
-                <input id="location" name="location" type="text" autocomplete="address-level2">
+                <input id="location" name="location" type="text" autocomplete="address-level2" disabled>
               </div>
               <div class="form-field">
                 <label for="preferred-time">Preferred clinic or appointment time</label>
-                <input id="preferred-time" name="preferred-time" type="text">
+                <input id="preferred-time" name="preferred-time" type="text" disabled>
               </div>
             </div>
             <div class="form-field">
@@ -293,12 +293,11 @@
               <textarea id="message" name="message" rows="5" required></textarea>
             </div>
             <p class="privacy-notice" id="privacy-notice">
-              Please do not submit sensitive medical or insurance information. This prototype does not securely process or transmit form data.
+              Please do not submit sensitive medical or insurance information.
             </p>
-            <button class="button button-primary submit-button" type="submit" disabled>Submissions are not yet available</button>
-            <p class="form-status" id="form-status">
-              This form is a prototype only. Submissions are disabled until an approved contact system is configured.
-            </p>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+            <button class="button button-primary submit-button" type="submit">Send Message</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </section>
