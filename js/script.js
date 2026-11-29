@@ -39,13 +39,73 @@ if (menuToggle && primaryNavigation) {
 }
 
 if (inquiryTypeSelect && familyInquiryFields) {
-  inquiryTypeSelect.addEventListener("change", () => {
-    familyInquiryFields.hidden = inquiryTypeSelect.value !== "family";
+  const updateFamilyFields = () => {
+    const isFamily = inquiryTypeSelect.value === "family";
+    familyInquiryFields.hidden = !isFamily;
+    familyInquiryFields.querySelectorAll("input").forEach((input) => {
+      input.disabled = !isFamily;
+      if (!isFamily) {
+        input.value = "";
+      }
+    });
+  };
+
+  inquiryTypeSelect.addEventListener("change", updateFamilyFields);
+  contactForm?.addEventListener("reset", () => {
+    // Reset values are applied after the reset event.
+    setTimeout(updateFamilyFields, 0);
   });
+  updateFamilyFields();
 }
 
 if (contactForm) {
-  contactForm.addEventListener("submit", (event) => {
+  const submitButton = contactForm.querySelector(".submit-button");
+  const formStatus = contactForm.querySelector("#form-status");
+  let isSubmitting = false;
+
+  contactForm.addEventListener("input", () => {
+    if (!isSubmitting) {
+      formStatus.textContent = "";
+    }
+  });
+
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (isSubmitting || !contactForm.reportValidity()) {
+      return;
+    }
+
+    isSubmitting = true;
+    const formData = new FormData(contactForm);
+    const enabledControls = Array.from(contactForm.elements).filter((control) => !control.disabled);
+    enabledControls.forEach((control) => {
+      control.disabled = true;
+    });
+    submitButton.textContent = "Sending...";
+    formStatus.textContent = "Sending your message...";
+
+    let response;
+    try {
+      response = await fetch(contactForm.action, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+      });
+    } catch (error) {
+      formStatus.textContent = "We couldn't send your message. Please check your connection and try again.";
+    }
+
+    enabledControls.forEach((control) => {
+      control.disabled = false;
+    });
+    isSubmitting = false;
+    submitButton.textContent = "Send Message";
+
+    if (response && response.ok) {
+      contactForm.reset();
+      formStatus.textContent = "Thank you. Your message has been submitted to Bridge to Smiles.";
+    } else if (response) {
+      formStatus.textContent = "We couldn't send your message. Please try again.";
+    }
   });
 }
